@@ -63,11 +63,7 @@ function prepareProvince(feature: GeoFeature): PreparedProvince {
   };
 }
 
-function pointInRing(
-  lng: number,
-  lat: number,
-  ring: number[][]
-): boolean {
+function pointInRing(lng: number, lat: number, ring: number[][]): boolean {
   let inside = false;
 
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -75,8 +71,7 @@ function pointInRing(
     const [xj, yj] = ring[j];
 
     const intersects =
-      (yi > lat) !== (yj > lat) &&
-      lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
+      yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
 
     if (intersects) inside = !inside;
   }
@@ -116,9 +111,7 @@ function findProvince(
 ): string | null {
   for (const province of provinces) {
     if (
-      province.polygons.some((polygon) =>
-        pointInPolygon(lng, lat, polygon)
-      )
+      province.polygons.some((polygon) => pointInPolygon(lng, lat, polygon))
     ) {
       return province.name;
     }
@@ -154,9 +147,7 @@ function featureToPath(feature: GeoFeature, w: number, h: number): string {
   if (!geom) return '';
 
   if (geom.type === 'Polygon') {
-    return geom.coordinates
-      .map((ring) => ringToPath(ring, w, h))
-      .join(' ');
+    return geom.coordinates.map((ring) => ringToPath(ring, w, h)).join(' ');
   }
 
   if (geom.type === 'MultiPolygon') {

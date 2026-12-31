@@ -53,9 +53,7 @@ if __name__ == "__main__":
         if any((options.client_id, options.client_secret, options.refresh_token)):
             parser.error("Use --credentials-file or positional credentials, not both.")
 
-        credentials_file = os.path.abspath(
-            os.path.expanduser(options.credentials_file)
-        )
+        credentials_file = os.path.abspath(os.path.expanduser(options.credentials_file))
 
         with open(credentials_file) as f:
             credentials = json.load(f)
